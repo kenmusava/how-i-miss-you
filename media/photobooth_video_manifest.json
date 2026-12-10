@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "src": "media/photobooth/clip_01.mp4",
+    "w": 720,
+    "h": 1074,
+    "duration": 3.2,
+    "label": "Clip 01"
+  },
+  {
+    "id": 2,
+    "src": "media/photobooth/clip_02.mp4",
+    "w": 720,
+    "h": 1074,
+    "duration": 3.0,
+    "label": "Clip 02"
+  },
+  {
+    "id": 3,
+    "src": "media/photobooth/clip_03.mp4",
+    "w": 720,
+    "h": 720,
+    "duration": 11.3,
+    "label": "Clip 03"
+  },
+  {
+    "id": 4,
+    "src": "media/photobooth/clip_04.mp4",
+    "w": 720,
+    "h": 720,
+    "duration": 11.23,
+    "label": "Clip 04"
+  },
+  {
+    "id": 5,
+    "src": "media/photobooth/clip_05.mp4",
+    "w": 720,
+    "h": 720,
+    "duration": 11.47,
+    "label": "Clip 05"
+  }
+]

@@ -6,28 +6,28 @@
     "w": 1280,
     "h": 960,
     "date": "Jun 20, 2026",
-    "caption": "Together #01",
-    "note": "Add your memory note for Jun 20, 2026 here."
+    "caption": "Frame 01",
+    "note": "Your note for Jun 20, 2026 goes here."
   },
   {
     "id": 2,
     "src": "photos/couple/couple_02.webp",
     "thumb": "photos/couple/couple_02_thumb.webp",
-    "w": 447,
+    "w": 720,
     "h": 1280,
-    "date": "Jul 25, 2026",
-    "caption": "Together #02",
-    "note": "Add your memory note for Jul 25, 2026 here."
+    "date": "Aug 03, 2026",
+    "caption": "Frame 02",
+    "note": "Your note for Aug 03, 2026 goes here."
   },
   {
     "id": 3,
     "src": "photos/couple/couple_03.webp",
     "thumb": "photos/couple/couple_03_thumb.webp",
-    "w": 720,
-    "h": 1280,
-    "date": "Aug 03, 2026",
-    "caption": "Together #03",
-    "note": "Add your memory note for Aug 03, 2026 here."
+    "w": 1280,
+    "h": 960,
+    "date": "Aug 08, 2026",
+    "caption": "Frame 03",
+    "note": "Your note for Aug 08, 2026 goes here."
   },
   {
     "id": 4,
@@ -36,8 +36,8 @@
     "w": 1280,
     "h": 720,
     "date": "Aug 10, 2026",
-    "caption": "Together #04",
-    "note": "Add your memory note for Aug 10, 2026 here."
+    "caption": "Frame 04",
+    "note": "Your note for Aug 10, 2026 goes here."
   },
   {
     "id": 5,
@@ -45,19 +45,19 @@
     "thumb": "photos/couple/couple_05_thumb.webp",
     "w": 1280,
     "h": 720,
-    "date": "Aug 10, 2026",
-    "caption": "Together #05",
-    "note": "Add your memory note for Aug 10, 2026 here."
+    "date": "Aug 25, 2026",
+    "caption": "Frame 05",
+    "note": "Your note for Aug 25, 2026 goes here."
   },
   {
     "id": 6,
     "src": "photos/couple/couple_06.webp",
     "thumb": "photos/couple/couple_06_thumb.webp",
-    "w": 1280,
-    "h": 720,
-    "date": "Aug 25, 2026",
-    "caption": "Together #06",
-    "note": "Add your memory note for Aug 25, 2026 here."
+    "w": 720,
+    "h": 1280,
+    "date": "Nov 29, 2026",
+    "caption": "Frame 06",
+    "note": "Your note for Nov 29, 2026 goes here."
   },
   {
     "id": 7,
@@ -66,8 +66,8 @@
     "w": 720,
     "h": 1280,
     "date": "Nov 29, 2026",
-    "caption": "Together #07",
-    "note": "Add your memory note for Nov 29, 2026 here."
+    "caption": "Frame 07",
+    "note": "Your note for Nov 29, 2026 goes here."
   },
   {
     "id": 8,
@@ -75,9 +75,9 @@
     "thumb": "photos/couple/couple_08_thumb.webp",
     "w": 720,
     "h": 1280,
-    "date": "Nov 29, 2026",
-    "caption": "Together #08",
-    "note": "Add your memory note for Nov 29, 2026 here."
+    "date": "Nov 30, 2026",
+    "caption": "Frame 08",
+    "note": "Your note for Nov 30, 2026 goes here."
   },
   {
     "id": 9,
@@ -86,18 +86,18 @@
     "w": 720,
     "h": 1280,
     "date": "Nov 30, 2026",
-    "caption": "Together #09",
-    "note": "Add your memory note for Nov 30, 2026 here."
+    "caption": "Frame 09",
+    "note": "Your note for Nov 30, 2026 goes here."
   },
   {
     "id": 10,
     "src": "photos/couple/couple_10.webp",
     "thumb": "photos/couple/couple_10_thumb.webp",
-    "w": 720,
-    "h": 1280,
+    "w": 1280,
+    "h": 720,
     "date": "Nov 30, 2026",
-    "caption": "Together #10",
-    "note": "Add your memory note for Nov 30, 2026 here."
+    "caption": "Frame 10",
+    "note": "Your note for Nov 30, 2026 goes here."
   },
   {
     "id": 11,
@@ -106,8 +106,8 @@
     "w": 1280,
     "h": 720,
     "date": "Nov 30, 2026",
-    "caption": "Together #11",
-    "note": "Add your memory note for Nov 30, 2026 here."
+    "caption": "Frame 11",
+    "note": "Your note for Nov 30, 2026 goes here."
   },
   {
     "id": 12,
@@ -116,8 +116,8 @@
     "w": 720,
     "h": 1280,
     "date": "Nov 30, 2026",
-    "caption": "Together #12",
-    "note": "Add your memory note for Nov 30, 2026 here."
+    "caption": "Frame 12",
+    "note": "Your note for Nov 30, 2026 goes here."
   },
   {
     "id": 13,
@@ -126,8 +126,8 @@
     "w": 1280,
     "h": 960,
     "date": "Nov 30, 2026",
-    "caption": "Together #13",
-    "note": "Add your memory note for Nov 30, 2026 here."
+    "caption": "Frame 13",
+    "note": "Your note for Nov 30, 2026 goes here."
   },
   {
     "id": 14,
@@ -136,47 +136,7 @@
     "w": 1280,
     "h": 960,
     "date": "Dec 04, 2026",
-    "caption": "Together #14",
-    "note": "Add your memory note for Dec 04, 2026 here."
-  },
-  {
-    "id": 15,
-    "src": "photos/couple/couple_15.webp",
-    "thumb": "photos/couple/couple_15_thumb.webp",
-    "w": 430,
-    "h": 1280,
-    "date": "Dec 10, 2026",
-    "caption": "Together #15",
-    "note": "Add your memory note for Dec 10, 2026 here."
-  },
-  {
-    "id": 16,
-    "src": "photos/couple/couple_16.webp",
-    "thumb": "photos/couple/couple_16_thumb.webp",
-    "w": 859,
-    "h": 1280,
-    "date": "Dec 10, 2026",
-    "caption": "Together #16",
-    "note": "Add your memory note for Dec 10, 2026 here."
-  },
-  {
-    "id": 17,
-    "src": "photos/couple/couple_17.webp",
-    "thumb": "photos/couple/couple_17_thumb.webp",
-    "w": 430,
-    "h": 1280,
-    "date": "Dec 10, 2026",
-    "caption": "Together #17",
-    "note": "Add your memory note for Dec 10, 2026 here."
-  },
-  {
-    "id": 18,
-    "src": "photos/couple/couple_18.webp",
-    "thumb": "photos/couple/couple_18_thumb.webp",
-    "w": 430,
-    "h": 1280,
-    "date": "Dec 10, 2026",
-    "caption": "Together #18",
-    "note": "Add your memory note for Dec 10, 2026 here."
+    "caption": "Frame 14",
+    "note": "Your note for Dec 04, 2026 goes here."
   }
 ]
