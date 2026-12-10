@@ -5,9 +5,7 @@
     "thumb": "photos/photobooth/pb_01_thumb.webp",
     "w": 503,
     "h": 1440,
-    "date": "Jul 25, 2026",
-    "caption": "Strip 01",
-    "note": "Photobooth memory #01"
+    "date": "Jul 25, 2026"
   },
   {
     "id": 2,
@@ -15,19 +13,15 @@
     "thumb": "photos/photobooth/pb_02_thumb.webp",
     "w": 967,
     "h": 1440,
-    "date": "Photobooth #2",
-    "caption": "Strip 02",
-    "note": "Photobooth memory #02"
+    "date": "#02"
   },
   {
     "id": 3,
     "src": "photos/photobooth/pb_03.webp",
     "thumb": "photos/photobooth/pb_03_thumb.webp",
-    "w": 484,
+    "w": 967,
     "h": 1440,
-    "date": "Photobooth #3",
-    "caption": "Strip 03",
-    "note": "Photobooth memory #03"
+    "date": "#03"
   },
   {
     "id": 4,
@@ -35,9 +29,7 @@
     "thumb": "photos/photobooth/pb_04_thumb.webp",
     "w": 484,
     "h": 1440,
-    "date": "Photobooth #4",
-    "caption": "Strip 04",
-    "note": "Photobooth memory #04"
+    "date": "#04"
   },
   {
     "id": 5,
@@ -45,8 +37,14 @@
     "thumb": "photos/photobooth/pb_05_thumb.webp",
     "w": 484,
     "h": 1440,
-    "date": "Photobooth #5",
-    "caption": "Strip 05",
-    "note": "Photobooth memory #05"
+    "date": "#05"
+  },
+  {
+    "id": 6,
+    "src": "photos/photobooth/pb_06.webp",
+    "thumb": "photos/photobooth/pb_06_thumb.webp",
+    "w": 484,
+    "h": 1440,
+    "date": "#06"
   }
 ]

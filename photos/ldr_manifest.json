@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "src": "photos/ldr/ldr_01.webp",
+    "thumb": "photos/ldr/ldr_01_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Sep 25, 2026"
+  },
+  {
+    "id": 2,
+    "src": "photos/ldr/ldr_02.webp",
+    "thumb": "photos/ldr/ldr_02_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Sep 27, 2026"
+  },
+  {
+    "id": 3,
+    "src": "photos/ldr/ldr_03.webp",
+    "thumb": "photos/ldr/ldr_03_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Sep 29, 2026"
+  },
+  {
+    "id": 4,
+    "src": "photos/ldr/ldr_04.webp",
+    "thumb": "photos/ldr/ldr_04_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 02, 2026"
+  },
+  {
+    "id": 5,
+    "src": "photos/ldr/ldr_05.webp",
+    "thumb": "photos/ldr/ldr_05_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 06, 2026"
+  },
+  {
+    "id": 6,
+    "src": "photos/ldr/ldr_06.webp",
+    "thumb": "photos/ldr/ldr_06_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 08, 2026"
+  },
+  {
+    "id": 7,
+    "src": "photos/ldr/ldr_07.webp",
+    "thumb": "photos/ldr/ldr_07_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 19, 2026"
+  },
+  {
+    "id": 8,
+    "src": "photos/ldr/ldr_08.webp",
+    "thumb": "photos/ldr/ldr_08_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 21, 2026"
+  },
+  {
+    "id": 9,
+    "src": "photos/ldr/ldr_09.webp",
+    "thumb": "photos/ldr/ldr_09_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 21, 2026"
+  },
+  {
+    "id": 10,
+    "src": "photos/ldr/ldr_10.webp",
+    "thumb": "photos/ldr/ldr_10_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 23, 2026"
+  },
+  {
+    "id": 11,
+    "src": "photos/ldr/ldr_11.webp",
+    "thumb": "photos/ldr/ldr_11_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Oct 23, 2026"
+  },
+  {
+    "id": 12,
+    "src": "photos/ldr/ldr_12.webp",
+    "thumb": "photos/ldr/ldr_12_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Nov 01, 2026"
+  },
+  {
+    "id": 13,
+    "src": "photos/ldr/ldr_13.webp",
+    "thumb": "photos/ldr/ldr_13_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Nov 03, 2026"
+  },
+  {
+    "id": 14,
+    "src": "photos/ldr/ldr_14.webp",
+    "thumb": "photos/ldr/ldr_14_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Dec 09, 2026"
+  },
+  {
+    "id": 15,
+    "src": "photos/ldr/ldr_15.webp",
+    "thumb": "photos/ldr/ldr_15_thumb.webp",
+    "w": 591,
+    "h": 1280,
+    "date": "Dec 10, 2026"
+  }
+]

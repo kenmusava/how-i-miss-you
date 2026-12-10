@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Jul 11 · Dec 11</title>
+  <title>Hai sayangkuu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Completely hidden offscreen YouTube audio host (zero visible box) -->
+  <!-- Completely hidden offscreen YouTube audio host for love. by wave to earth -->
   <div id="ytAudioHost" class="yt-hidden-host" aria-hidden="true"></div>
 
-  <!-- Watercolor floral corner accents -->
+  <!-- Watercolor peony floral corners -->
   <picture class="floral-corner floral-tl" aria-hidden="true">
     <source srcset="assets/floral-corner.webp" type="image/webp">
     <img src="assets/floral-corner.jpg" alt="" width="420" height="420">
@@ -23,26 +23,50 @@
     <img src="assets/floral-corner.jpg" alt="" width="420" height="420" loading="lazy">
   </picture>
 
-  <!-- 1-tap blush entry veil so love. by wave to earth auto-plays cleanly on mobile & desktop -->
-  <div class="entry-veil" id="entryVeil" role="button" tabindex="0" aria-label="Tap anywhere to begin with music">
-    <div class="entry-inner">
-      <p class="entry-dates">Jul 11 &middot; Dec 11, 2026</p>
-      <svg class="entry-heart" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
-        <path d="M12 20.6C12 20.6 3.5 14.9 3.5 8.8C3.5 5.9 5.7 3.8 8.3 3.8C9.9 3.8 11.3 4.6 12 5.9C12.7 4.6 14.1 3.8 15.7 3.8C18.3 3.8 20.5 5.9 20.5 8.8C20.5 14.9 12 20.6 12 20.6Z" fill="currentColor"/>
-      </svg>
-      <h1 class="entry-title">Five months of us</h1>
-      <p class="entry-cta">Tap anywhere to begin</p>
-    </div>
-  </div>
-
-  <!-- Soft blush curtain used during section transitions -->
+  <!-- Soft blush curtain for section transitions -->
   <div class="transition-veil" id="transitionVeil" aria-hidden="true"></div>
 
-  <!-- Discreet top bar: unlabeled section dots + tiny mute icon (no bulky player) -->
-  <nav class="top-chrome" aria-label="Section navigation">
+  <!-- ==================== OPENING / PASSCODE (1107) ==================== -->
+  <section class="lock-screen" id="lockScreen" aria-label="Passcode unlock">
+    <div class="lock-card">
+      <p class="lock-dates">Jul 11 &middot; Dec 11, 2026</p>
+      <h1 class="lock-title">Hai sayangkuu</h1>
+      <p class="lock-message">
+        The day I became yours holds a special place in my heart and memory. I hope to cherish it again and again.
+      </p>
+
+      <div class="pin-slots" id="pinSlots" aria-label="Passcode digits">
+        <span class="pin-slot" data-slot="0"></span>
+        <span class="pin-slot" data-slot="1"></span>
+        <span class="pin-slot" data-slot="2"></span>
+        <span class="pin-slot" data-slot="3"></span>
+      </div>
+      <p class="pin-hint" id="pinHint">Enter the date (DDMM)</p>
+
+      <div class="keypad" id="keypad" role="group" aria-label="Number pad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <span class="key-spacer" aria-hidden="true"></span>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-del" data-key="del" aria-label="Delete digit">&larr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discreet top bar (revealed after unlock) -->
+  <nav class="top-chrome is-hidden" id="topChrome" aria-label="Section navigation">
     <div class="section-dots" role="tablist" aria-label="Sections">
-      <button type="button" class="dot-btn is-active" data-target="couple" role="tab" aria-selected="true" aria-label="Memories"></button>
-      <button type="button" class="dot-btn" data-target="photobooth" role="tab" aria-selected="false" aria-label="Photobooth"></button>
+      <button type="button" class="dot-btn is-active" data-target="ldr" role="tab" aria-selected="true" aria-label="Section 1"></button>
+      <button type="button" class="dot-btn" data-target="couple" role="tab" aria-selected="false" aria-label="Section 2"></button>
+      <button type="button" class="dot-btn" data-target="photobooth" role="tab" aria-selected="false" aria-label="Section 3"></button>
+      <button type="button" class="dot-btn" data-target="closing" role="tab" aria-selected="false" aria-label="Closing"></button>
     </div>
 
     <button type="button" class="mute-btn" id="muteBtn" aria-label="Mute music" title="Music">
@@ -59,16 +83,13 @@
     </button>
   </nav>
 
-  <main class="page">
-    <!-- ==================== SECTION: TOGETHER (COUPLE) ==================== -->
-    <div class="story-section is-active" id="sectionCouple" data-section="couple">
+  <main class="page is-hidden" id="mainPage">
+    <!-- ==================== SECTION 1: LDR ==================== -->
+    <div class="story-section" id="sectionLdr" data-section="ldr">
       <header class="chapter-header">
-        <h1 class="chapter-title">
-          &ldquo;&hellip;but when we&rsquo;re close,<br><em>my love grows evermore.</em>&rdquo;
+        <h1 class="chapter-title chapter-title-prose">
+          Distance has been difficult, but it is akin to winter sheltering the sun. When it goes away, how grateful are we to feel the sunlight grazing our skin again, at last. <em>When distance goes away&hellip;</em>
         </h1>
-        <p class="chapter-meta" id="coupleMeta">Loading our moments&hellip;</p>
-
-        <!-- Delicate pink lily, heart & orchid botanical divider -->
         <svg class="botanical-divider" viewBox="0 0 220 34" width="220" height="34" fill="none" aria-hidden="true">
           <path d="M12 17H78M142 17H208" stroke="#D4A373" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
           <g transform="translate(92,17)" stroke="#D84B7A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
@@ -89,26 +110,94 @@
         </svg>
       </header>
 
-      <!-- Phase 1: Slower, true-aspect-ratio shutter -->
-      <section class="shutter-section" id="coupleShutterSection" aria-label="Couple photo shutter">
+      <section class="shutter-section" id="ldrShutterSection" aria-label="Section 1 shutter">
         <div class="viewfinder">
           <span class="vf-corner vf-tl" aria-hidden="true"></span>
           <span class="vf-corner vf-tr" aria-hidden="true"></span>
           <span class="vf-corner vf-bl" aria-hidden="true"></span>
           <span class="vf-corner vf-br" aria-hidden="true"></span>
+          <div class="shutter-stage">
+            <div class="shutter-ambient" id="ldrShutterAmbient" aria-hidden="true"></div>
+            <img id="ldrShutterImg" class="shutter-img" src="" alt="Memory frame" fetchpriority="high" decoding="sync">
+            <div class="shutter-flash" id="ldrShutterFlash" aria-hidden="true"></div>
+          </div>
+          <div class="vf-hud">
+            <span class="vf-counter" id="ldrShutterCounter">01 / 15</span>
+            <span class="vf-date" id="ldrShutterDate">&nbsp;</span>
+          </div>
+        </div>
+        <div class="shutter-controls">
+          <div class="shutter-progress" aria-hidden="true">
+            <div class="shutter-progress-bar" id="ldrProgressBar"></div>
+          </div>
+          <button type="button" class="text-btn" id="skipLdrShutterBtn">Spread them all out &darr;</button>
+        </div>
+      </section>
 
+      <section class="collage-section is-hidden" id="ldrCollageSection" aria-label="Section 1 collage">
+        <div class="collage-toolbar">
+          <div class="toolbar-group" role="group" aria-label="Layout style">
+            <button type="button" class="pill-btn is-active" data-board="ldr" data-mode="scatter" aria-pressed="true">Photo table</button>
+            <button type="button" class="pill-btn" data-board="ldr" data-mode="grid" aria-pressed="false">Neat grid</button>
+          </div>
+          <button type="button" class="pill-btn pill-soft" id="replayLdrBtn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Replay shutter</span>
+          </button>
+        </div>
+        <p class="collage-hint">Tap any photo to open &middot; double-tap to leave a heart</p>
+        <div class="collage-board mode-scatter" id="ldrBoard"></div>
+        <div class="section-next-wrap">
+          <button type="button" class="next-section-btn" data-next="couple">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SECTION 2: COUPLE ==================== -->
+    <div class="story-section is-hidden" id="sectionCouple" data-section="couple">
+      <header class="chapter-header">
+        <h1 class="chapter-title chapter-title-prose">
+          <em>&hellip;may we both be the sun in each other&rsquo;s lives.</em> Warmly sharing our rays, our love, for as much time as is borrowed to us.
+        </h1>
+        <svg class="botanical-divider" viewBox="0 0 220 34" width="220" height="34" fill="none" aria-hidden="true">
+          <path d="M12 17H78M142 17H208" stroke="#D4A373" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+          <g transform="translate(92,17)" stroke="#D84B7A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M0 0C-3 -7 -9 -8 -10 -2C-6 -1 -2 0 0 0Z" fill="#FBE0EA"/>
+            <path d="M0 0C3 -7 9 -8 10 -2C6 -1 2 0 0 0Z" fill="#FBE0EA"/>
+            <path d="M0 0C-2 6 -7 9 -9 4C-5 2 -2 1 0 0Z" fill="#FBE0EA"/>
+            <path d="M0 0C2 6 7 9 9 4C5 2 2 1 0 0Z" fill="#FBE0EA"/>
+            <circle cx="0" cy="0" r="1.5" fill="#D84B7A" stroke="none"/>
+          </g>
+          <path d="M110 21.5C110 21.5 104.5 17.8 104.5 14C104.5 12.1 106 10.8 107.6 10.8C108.7 10.8 109.5 11.4 110 12.2C110.5 11.4 111.3 10.8 112.4 10.8C114 10.8 115.5 12.1 115.5 14C115.5 17.8 110 21.5 110 21.5Z" fill="#D84B7A" opacity="0.88"/>
+          <g transform="translate(128,17)" stroke="#D84B7A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="-6.5" cy="-1.5" rx="5.2" ry="3.8" transform="rotate(-14 -6.5 -1.5)" fill="#FFF0F5"/>
+            <ellipse cx="6.5" cy="-1.5" rx="5.2" ry="3.8" transform="rotate(14 6.5 -1.5)" fill="#FFF0F5"/>
+            <path d="M0 -8C2.5 -5 2.5 -1 0 0C-2.5 -1 -2.5 -5 0 -8Z" fill="#FBE0EA"/>
+            <path d="M0 0C3 3 2.5 7 0 8.5C-2.5 7 -3 3 0 0Z" fill="#F4A8C3"/>
+            <circle cx="0" cy="0.5" r="1.4" fill="#D84B7A" stroke="none"/>
+          </g>
+        </svg>
+      </header>
+
+      <section class="shutter-section" id="coupleShutterSection" aria-label="Section 2 shutter">
+        <div class="viewfinder">
+          <span class="vf-corner vf-tl" aria-hidden="true"></span>
+          <span class="vf-corner vf-tr" aria-hidden="true"></span>
+          <span class="vf-corner vf-bl" aria-hidden="true"></span>
+          <span class="vf-corner vf-br" aria-hidden="true"></span>
           <div class="shutter-stage">
             <div class="shutter-ambient" id="coupleShutterAmbient" aria-hidden="true"></div>
-            <img id="coupleShutterImg" class="shutter-img" src="" alt="Couple memory frame" fetchpriority="high" decoding="sync">
+            <img id="coupleShutterImg" class="shutter-img" src="" alt="Couple memory frame" decoding="sync">
             <div class="shutter-flash" id="coupleShutterFlash" aria-hidden="true"></div>
           </div>
-
           <div class="vf-hud">
-            <span class="vf-counter" id="coupleShutterCounter">01 / 14</span>
+            <span class="vf-counter" id="coupleShutterCounter">01 / 16</span>
             <span class="vf-date" id="coupleShutterDate">&nbsp;</span>
           </div>
         </div>
-
         <div class="shutter-controls">
           <div class="shutter-progress" aria-hidden="true">
             <div class="shutter-progress-bar" id="coupleProgressBar"></div>
@@ -117,47 +206,34 @@
         </div>
       </section>
 
-      <!-- Phase 2: Spread-out interactive couple collage -->
-      <section class="collage-section is-hidden" id="coupleCollageSection" aria-label="Couple photo collage">
+      <section class="collage-section is-hidden" id="coupleCollageSection" aria-label="Section 2 collage">
         <div class="collage-toolbar">
           <div class="toolbar-group" role="group" aria-label="Layout style">
-            <button type="button" class="pill-btn is-active" id="modeScatterBtn" aria-pressed="true">Photo table</button>
-            <button type="button" class="pill-btn" id="modeGridBtn" aria-pressed="false">Neat grid</button>
+            <button type="button" class="pill-btn is-active" data-board="couple" data-mode="scatter" aria-pressed="true">Photo table</button>
+            <button type="button" class="pill-btn" data-board="couple" data-mode="grid" aria-pressed="false">Neat grid</button>
           </div>
-
           <button type="button" class="pill-btn pill-soft" id="replayCoupleBtn">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
             <span>Replay shutter</span>
           </button>
         </div>
-
-        <p class="collage-hint">Tap any photo to open or flip for a note &middot; double-tap to leave a heart</p>
-
-        <div class="collage-board mode-scatter" id="coupleBoard"></div>
-
+        <p class="collage-hint">Tap any photo to open &middot; double-tap to leave a heart</p>
+        <div class="collage-board mode-scatter board-even-4" id="coupleBoard"></div>
         <div class="section-next-wrap">
-          <button type="button" class="next-section-btn" id="toPhotoboothBtn">
-            <span>Next</span>
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"/>
-              <path d="m12 5 7 7-7 7"/>
-            </svg>
+          <button type="button" class="next-section-btn" data-next="photobooth">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </div>
       </section>
     </div>
 
-    <!-- ==================== SECTION: PHOTOBOOTH REEL & STRIPS ==================== -->
+    <!-- ==================== SECTION 3: PHOTOBOOTH (SEAMLESS VIDEO -> EVEN 3x2 STRIPS) ==================== -->
     <div class="story-section is-hidden" id="sectionPhotobooth" data-section="photobooth">
       <header class="chapter-header">
         <h1 class="chapter-title">
-          &ldquo;[Your photobooth words<br><em>go right here.</em>]&rdquo;
+          Hugs, kisses, and <em>warm hearts.</em>
         </h1>
-        <p class="chapter-meta" id="pbMeta">Behind the curtain, then the prints</p>
-
         <svg class="botanical-divider" viewBox="0 0 220 34" width="220" height="34" fill="none" aria-hidden="true">
           <path d="M12 17H78M142 17H208" stroke="#D4A373" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
           <g transform="translate(92,17)" stroke="#D84B7A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
@@ -178,78 +254,77 @@
         </svg>
       </header>
 
-      <!-- Phase 1: Relaxed video/GIF compilation -->
-      <section class="shutter-section" id="pbReelSection" aria-label="Photobooth video compilation">
+      <section class="shutter-section" id="pbReelSection" aria-label="Photobooth video">
         <div class="viewfinder viewfinder-video">
           <span class="vf-corner vf-tl" aria-hidden="true"></span>
           <span class="vf-corner vf-tr" aria-hidden="true"></span>
           <span class="vf-corner vf-bl" aria-hidden="true"></span>
           <span class="vf-corner vf-br" aria-hidden="true"></span>
-
           <div class="shutter-stage video-stage">
-            <video id="pbVideo" class="reel-video" playsinline muted autoplay preload="auto"></video>
-            <div class="shutter-flash" id="pbReelFlash" aria-hidden="true"></div>
-          </div>
-
-          <div class="vf-hud">
-            <span class="vf-counter" id="pbReelCounter">01 / 05</span>
-            <span class="vf-date" id="pbReelLabel">Clip 01</span>
+            <video id="pbVideo" class="reel-video is-settled" src="media/photobooth/photobooth_reel.mp4" playsinline muted preload="auto"></video>
           </div>
         </div>
-
         <div class="shutter-controls">
           <div class="shutter-progress" aria-hidden="true">
             <div class="shutter-progress-bar" id="pbProgressBar"></div>
           </div>
-          <div class="reel-actions-row">
-            <button type="button" class="text-btn" id="prevClipBtn">&lsaquo; Prev clip</button>
-            <button type="button" class="text-btn" id="skipPbReelBtn">See the prints &darr;</button>
-            <button type="button" class="text-btn" id="nextClipBtn">Next clip &rsaquo;</button>
-          </div>
+          <button type="button" class="text-btn" id="skipPbReelBtn">See the prints &darr;</button>
         </div>
       </section>
 
-      <!-- Phase 2: Photobooth strips spread -->
-      <section class="collage-section is-hidden" id="pbStripsSection" aria-label="Photobooth strips spread">
+      <section class="collage-section is-hidden" id="pbStripsSection" aria-label="Photobooth prints">
         <div class="collage-toolbar">
-          <button type="button" class="pill-btn pill-soft" id="backToCoupleBtn">
-            &lsaquo; Back
-          </button>
-          <button type="button" class="pill-btn pill-accent" id="replayPbReelBtn">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
-            <span>Replay clips</span>
+          <button type="button" class="pill-btn pill-soft" id="replayPbReelBtn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Replay video</span>
           </button>
         </div>
-
-        <p class="collage-hint">Tap any strip to view full size or flip for a note &middot; double-tap to leave a heart</p>
-
-        <div class="strips-board" id="pbStripsBoard"></div>
+        <p class="collage-hint">Tap any print to view full size &middot; double-tap to leave a heart</p>
+        <div class="strips-grid" id="pbStripsBoard"></div>
+        <div class="section-next-wrap">
+          <button type="button" class="next-section-btn" data-next="closing">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
       </section>
+    </div>
+
+    <!-- ==================== CLOSING SECTION ==================== -->
+    <div class="story-section is-hidden" id="sectionClosing" data-section="closing">
+      <div class="closing-wrap">
+        <p class="closing-top">
+          Happy anniversary, my love. I pray that our love grows forever, and that time be kind to us, <em>as kind as we are to each other.</em>
+        </p>
+
+        <figure class="closing-frame">
+          <picture>
+            <source srcset="photos/closing/closing.webp" type="image/webp">
+            <img src="photos/closing/closing.jpg" alt="Us together" loading="lazy">
+          </picture>
+        </figure>
+
+        <div class="closing-signoff">
+          <p class="closing-sign-line">All yours, always,</p>
+          <p class="closing-name">Ken</p>
+          <p class="closing-dates">Jul 11 &middot; Dec 11, 2026</p>
+        </div>
+
+        <button type="button" class="text-btn closing-replay" id="replayAllBtn">Replay from the start</button>
+      </div>
     </div>
   </main>
 
-  <!-- SHARED LIGHTBOX + 3D FLIP DIALOG (Modern Web Guidance: closedby="any" + Safari fallback) -->
+  <!-- SHARED LIGHTBOX DIALOG (Modern Web Guidance: closedby="any" + Safari fallback) -->
   <dialog id="photoDialog" class="photo-dialog" closedby="any" aria-labelledby="dialogFrameTitle">
     <div class="dialog-shell">
       <div class="dialog-top">
-        <span class="dialog-counter" id="dialogFrameTitle">01 / 14</span>
+        <span class="dialog-counter" id="dialogFrameTitle">01 / 16</span>
         <div class="dialog-top-actions">
           <button type="button" class="icon-btn" id="dialogHeartBtn" aria-label="Stamp a heart on this photo">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M12 20.6C12 20.6 3.5 14.9 3.5 8.8C3.5 5.9 5.7 3.8 8.3 3.8C9.9 3.8 11.3 4.6 12 5.9C12.7 4.6 14.1 3.8 15.7 3.8C18.3 3.8 20.5 5.9 20.5 8.8C20.5 14.9 12 20.6 12 20.6Z"/>
             </svg>
-          </button>
-          <button type="button" class="icon-btn" id="dialogFlipBtn" aria-label="Flip polaroid to read note">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17 1l4 4-4 4"/>
-              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-              <path d="M7 23l-4-4 4-4"/>
-              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-            </svg>
-            <span class="icon-btn-label">Flip</span>
           </button>
           <button type="button" class="icon-btn" id="dialogCloseBtn" aria-label="Close photo">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -261,29 +336,14 @@
 
       <div class="dialog-stage">
         <button type="button" class="nav-arrow nav-prev" id="dialogPrevBtn" aria-label="Previous photo">&lsaquo;</button>
-
-        <div class="flip-scene" id="flipScene">
-          <div class="flip-card" id="flipCard">
-            <div class="flip-face flip-front">
-              <div class="dialog-photo-wrap">
-                <img id="dialogImg" src="" alt="">
-              </div>
-              <div class="dialog-polaroid-foot">
-                <span class="dialog-caption" id="dialogCaption"></span>
-                <span class="dialog-date" id="dialogDate"></span>
-              </div>
-            </div>
-            <div class="flip-face flip-back">
-              <svg class="back-heart" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-                <path d="M12 20.6C12 20.6 3.5 14.9 3.5 8.8C3.5 5.9 5.7 3.8 8.3 3.8C9.9 3.8 11.3 4.6 12 5.9C12.7 4.6 14.1 3.8 15.7 3.8C18.3 3.8 20.5 5.9 20.5 8.8C20.5 14.9 12 20.6 12 20.6Z" fill="currentColor"/>
-              </svg>
-              <p class="back-date" id="dialogBackDate"></p>
-              <p class="back-note" id="dialogBackNote"></p>
-              <span class="back-sig">&mdash; Ken</span>
-            </div>
+        <div class="dialog-card">
+          <div class="dialog-photo-wrap">
+            <img id="dialogImg" src="" alt="">
+          </div>
+          <div class="dialog-polaroid-foot">
+            <span class="dialog-date" id="dialogDate"></span>
           </div>
         </div>
-
         <button type="button" class="nav-arrow nav-next" id="dialogNextBtn" aria-label="Next photo">&rsaquo;</button>
       </div>
     </div>

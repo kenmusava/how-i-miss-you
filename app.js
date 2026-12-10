@@ -1,79 +1,58 @@
 (() => {
+  const PASSCODE = '1107';
   const YT_VIDEO_ID = 'Q49pnA4jsp8'; // wave to earth - love.
 
-  // Global chrome
-  const entryVeil = document.getElementById('entryVeil');
+  // Lock screen
+  const lockScreen = document.getElementById('lockScreen');
+  const pinSlotsEl = document.getElementById('pinSlots');
+  const pinSlots = document.querySelectorAll('.pin-slot');
+  const pinHint = document.getElementById('pinHint');
+  const keypad = document.getElementById('keypad');
+
+  // Chrome & sections
+  const topChrome = document.getElementById('topChrome');
+  const mainPage = document.getElementById('mainPage');
   const transitionVeil = document.getElementById('transitionVeil');
   const muteBtn = document.getElementById('muteBtn');
   const dotBtns = document.querySelectorAll('.dot-btn');
 
-  // Sections
-  const sectionCouple = document.getElementById('sectionCouple');
-  const sectionPhotobooth = document.getElementById('sectionPhotobooth');
+  const sectionEls = {
+    ldr: document.getElementById('sectionLdr'),
+    couple: document.getElementById('sectionCouple'),
+    photobooth: document.getElementById('sectionPhotobooth'),
+    closing: document.getElementById('sectionClosing')
+  };
 
-  // Section 2 (Couple)
-  const coupleMeta = document.getElementById('coupleMeta');
-  const coupleShutterSection = document.getElementById('coupleShutterSection');
-  const coupleShutterAmbient = document.getElementById('coupleShutterAmbient');
-  const coupleShutterImg = document.getElementById('coupleShutterImg');
-  const coupleShutterFlash = document.getElementById('coupleShutterFlash');
-  const coupleShutterCounter = document.getElementById('coupleShutterCounter');
-  const coupleShutterDate = document.getElementById('coupleShutterDate');
-  const coupleProgressBar = document.getElementById('coupleProgressBar');
-  const skipCoupleShutterBtn = document.getElementById('skipCoupleShutterBtn');
-  const coupleCollageSection = document.getElementById('coupleCollageSection');
-  const coupleBoard = document.getElementById('coupleBoard');
-  const modeScatterBtn = document.getElementById('modeScatterBtn');
-  const modeGridBtn = document.getElementById('modeGridBtn');
-  const replayCoupleBtn = document.getElementById('replayCoupleBtn');
-  const toPhotoboothBtn = document.getElementById('toPhotoboothBtn');
-
-  // Section 3 (Photobooth)
-  const pbMeta = document.getElementById('pbMeta');
+  // Photobooth seamless video
   const pbReelSection = document.getElementById('pbReelSection');
   const pbVideo = document.getElementById('pbVideo');
-  const pbReelFlash = document.getElementById('pbReelFlash');
-  const pbReelCounter = document.getElementById('pbReelCounter');
-  const pbReelLabel = document.getElementById('pbReelLabel');
   const pbProgressBar = document.getElementById('pbProgressBar');
-  const prevClipBtn = document.getElementById('prevClipBtn');
-  const nextClipBtn = document.getElementById('nextClipBtn');
   const skipPbReelBtn = document.getElementById('skipPbReelBtn');
   const pbStripsSection = document.getElementById('pbStripsSection');
   const pbStripsBoard = document.getElementById('pbStripsBoard');
-  const backToCoupleBtn = document.getElementById('backToCoupleBtn');
   const replayPbReelBtn = document.getElementById('replayPbReelBtn');
+  const replayAllBtn = document.getElementById('replayAllBtn');
 
   // Shared Dialog
   const dialog = document.getElementById('photoDialog');
   const dialogFrameTitle = document.getElementById('dialogFrameTitle');
   const dialogImg = document.getElementById('dialogImg');
-  const dialogCaption = document.getElementById('dialogCaption');
   const dialogDate = document.getElementById('dialogDate');
-  const dialogBackDate = document.getElementById('dialogBackDate');
-  const dialogBackNote = document.getElementById('dialogBackNote');
   const dialogHeartBtn = document.getElementById('dialogHeartBtn');
-  const dialogFlipBtn = document.getElementById('dialogFlipBtn');
   const dialogCloseBtn = document.getElementById('dialogCloseBtn');
   const dialogPrevBtn = document.getElementById('dialogPrevBtn');
   const dialogNextBtn = document.getElementById('dialogNextBtn');
-  const flipCard = document.getElementById('flipCard');
 
-  let couplePhotos = [];
-  let pbStrips = [];
-  let pbClips = [];
+  const data = { ldr: [], couple: [], pb: [] };
+  const built = { ldr: false, couple: false, pb: false };
+  const timers = { ldr: null, couple: null };
 
-  let activeSection = 'couple';
-  let coupleShutterTimer = null;
-  let coupleBoardBuilt = false;
+  let activeSection = 'ldr';
+  let unlocked = false;
+  let pinBuffer = '';
 
-  let pbClipIndex = 0;
-  let pbClipTimer = null;
-  let pbStripsBuilt = false;
-
-  // Dialog state
   let dialogList = [];
-  let dialogPrefix = 'couple';
+  let dialogPrefix = 'ldr';
   let dialogIndex = 0;
   const heartedKeys = new Set();
 
@@ -109,9 +88,7 @@
         onReady: () => {
           ytReady = true;
           ytPlayer.setVolume(65);
-          if (wantMusic && !isMuted) {
-            ytPlayer.playVideo();
-          }
+          if (wantMusic && !isMuted) ytPlayer.playVideo();
         },
         onStateChange: (e) => {
           if (e.data === window.YT.PlayerState.ENDED && wantMusic && !isMuted) {
@@ -145,131 +122,187 @@
     }
   });
 
-  // Entry veil (starts music + Section 2 shutter on first tap)
-  let started = false;
-  function beginExperience() {
-    if (started) return;
-    started = true;
-    entryVeil.classList.add('is-gone');
-    startMusic();
-    if (couplePhotos.length) {
-      runCoupleShutter();
+  // ==================== PASSCODE (1107) ====================
+  function renderPinSlots() {
+    pinSlots.forEach((slot, i) => {
+      slot.classList.toggle('is-filled', i < pinBuffer.length);
+    });
+  }
+
+  function handlePinKey(key) {
+    if (unlocked) return;
+    if (key === 'del') {
+      pinBuffer = pinBuffer.slice(0, -1);
+      renderPinSlots();
+      return;
+    }
+    if (!/^\d$/.test(key) || pinBuffer.length >= 4) return;
+    pinBuffer += key;
+    renderPinSlots();
+
+    if (pinBuffer.length === 4) {
+      if (pinBuffer === PASSCODE) {
+        unlockSite();
+      } else {
+        pinSlotsEl.classList.remove('is-wrong');
+        void pinSlotsEl.offsetWidth;
+        pinSlotsEl.classList.add('is-wrong');
+        pinHint.textContent = 'Try our special date (DDMM)';
+        setTimeout(() => {
+          pinBuffer = '';
+          renderPinSlots();
+        }, 380);
+      }
     }
   }
 
-  entryVeil.addEventListener('click', beginExperience);
-  entryVeil.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      beginExperience();
+  function unlockSite() {
+    unlocked = true;
+    startMusic();
+    lockScreen.classList.add('is-unlocked');
+    topChrome.classList.remove('is-hidden');
+    mainPage.classList.remove('is-hidden');
+    if (data.ldr.length) {
+      runPhotoShutter('ldr');
     }
+  }
+
+  keypad.addEventListener('click', (e) => {
+    const btn = e.target.closest('.key-btn');
+    if (!btn) return;
+    handlePinKey(btn.dataset.key);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (unlocked) return;
+    if (/^\d$/.test(e.key)) handlePinKey(e.key);
+    else if (e.key === 'Backspace') handlePinKey('del');
   });
 
   // ==================== SECTION SWITCHING ====================
-  function switchSection(target) {
-    if (target === activeSection) return;
-    clearTimeout(coupleShutterTimer);
-    clearTimeout(pbClipTimer);
+  function switchSection(target, forceReplay = false) {
+    if (target === activeSection && !forceReplay) return;
+    clearTimeout(timers.ldr);
+    clearTimeout(timers.couple);
     pbVideo.pause();
 
     transitionVeil.classList.add('is-active');
 
     setTimeout(() => {
       activeSection = target;
+      Object.entries(sectionEls).forEach(([name, el]) => {
+        el.classList.toggle('is-hidden', name !== target);
+      });
       dotBtns.forEach((b) => {
         const match = b.dataset.target === target;
         b.classList.toggle('is-active', match);
         b.setAttribute('aria-selected', String(match));
       });
 
-      if (target === 'couple') {
-        sectionPhotobooth.classList.add('is-hidden');
-        sectionCouple.classList.remove('is-hidden');
-        if (!coupleBoardBuilt) runCoupleShutter();
-      } else {
-        sectionCouple.classList.add('is-hidden');
-        sectionPhotobooth.classList.remove('is-hidden');
-        if (!pbStripsBuilt) runPbReel(0);
-      }
+      if (target === 'ldr' && (forceReplay || !built.ldr)) runPhotoShutter('ldr');
+      if (target === 'couple' && (forceReplay || !built.couple)) runPhotoShutter('couple');
+      if (target === 'photobooth' && (forceReplay || !built.pb)) runPbVideo();
 
       window.scrollTo({ top: 0, behavior: 'instant' });
-
-      requestAnimationFrame(() => {
-        transitionVeil.classList.remove('is-active');
-      });
+      requestAnimationFrame(() => transitionVeil.classList.remove('is-active'));
     }, 360);
   }
 
-  dotBtns.forEach((btn) => {
-    btn.addEventListener('click', () => switchSection(btn.dataset.target));
+  dotBtns.forEach((btn) => btn.addEventListener('click', () => switchSection(btn.dataset.target)));
+  document.querySelectorAll('[data-next]').forEach((btn) => {
+    btn.addEventListener('click', () => switchSection(btn.dataset.next));
   });
-  toPhotoboothBtn.addEventListener('click', () => switchSection('photobooth'));
-  backToCoupleBtn.addEventListener('click', () => switchSection('couple'));
+  replayAllBtn.addEventListener('click', () => {
+    built.ldr = false;
+    built.couple = false;
+    built.pb = false;
+    switchSection('ldr', true);
+  });
 
-  // ==================== SECTION 2: COUPLE SHUTTER & SPREAD ====================
-  function showCoupleShutterFrame(idx) {
-    const p = couplePhotos[idx];
-    coupleShutterImg.classList.remove('is-settled');
-    coupleShutterFlash.classList.add('is-flashing');
+  // ==================== PHOTO SHUTTER & SPREAD (S1 & S2) ====================
+  function getShutterEls(key) {
+    return {
+      shutterSection: document.getElementById(`${key}ShutterSection`),
+      ambient: document.getElementById(`${key}ShutterAmbient`),
+      img: document.getElementById(`${key}ShutterImg`),
+      flash: document.getElementById(`${key}ShutterFlash`),
+      counter: document.getElementById(`${key}ShutterCounter`),
+      date: document.getElementById(`${key}ShutterDate`),
+      progress: document.getElementById(`${key}ProgressBar`),
+      collageSection: document.getElementById(`${key}CollageSection`),
+      board: document.getElementById(`${key}Board`)
+    };
+  }
 
-    coupleShutterImg.src = p.thumb;
-    coupleShutterImg.alt = `Memory ${pad2(idx + 1)}`;
-    coupleShutterAmbient.style.backgroundImage = `url("${p.thumb}")`;
-    coupleShutterCounter.textContent = `${pad2(idx + 1)} / ${pad2(couplePhotos.length)}`;
-    coupleShutterDate.textContent = p.date;
-    coupleProgressBar.style.width = `${((idx + 1) / couplePhotos.length) * 100}%`;
+  function showPhotoFrame(key, idx) {
+    const list = data[key];
+    const p = list[idx];
+    const el = getShutterEls(key);
+
+    el.img.classList.remove('is-settled');
+    el.flash.classList.add('is-flashing');
+    el.img.src = p.thumb;
+    el.img.alt = `Memory ${pad2(idx + 1)}`;
+    el.ambient.style.backgroundImage = `url("${p.thumb}")`;
+    el.counter.textContent = `${pad2(idx + 1)} / ${pad2(list.length)}`;
+    el.date.textContent = p.date;
+    el.progress.style.width = `${((idx + 1) / list.length) * 100}%`;
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        coupleShutterFlash.classList.remove('is-flashing');
-        coupleShutterImg.classList.add('is-settled');
+        el.flash.classList.remove('is-flashing');
+        el.img.classList.add('is-settled');
       });
     });
   }
 
-  function runCoupleShutter() {
-    clearTimeout(coupleShutterTimer);
-    coupleCollageSection.classList.add('is-hidden');
-    coupleShutterSection.classList.remove('is-hidden', 'is-leaving');
+  function runPhotoShutter(key) {
+    const list = data[key];
+    if (!list.length) return;
+    clearTimeout(timers[key]);
+    const el = getShutterEls(key);
+    el.collageSection.classList.add('is-hidden');
+    el.shutterSection.classList.remove('is-hidden', 'is-leaving');
 
     let i = 0;
     const step = () => {
-      if (activeSection !== 'couple') return;
-      showCoupleShutterFrame(i);
+      if (activeSection !== key) return;
+      showPhotoFrame(key, i);
       const isFirst = i === 0;
-      const isLast = i === couplePhotos.length - 1;
-      // Slower, savor-the-moment shutter pacing
+      const isLast = i === list.length - 1;
       const delay = isFirst ? 1150 : isLast ? 1300 : 860;
       i += 1;
-      if (i < couplePhotos.length) {
-        coupleShutterTimer = setTimeout(step, delay);
+      if (i < list.length) {
+        timers[key] = setTimeout(step, delay);
       } else {
-        coupleShutterTimer = setTimeout(revealCoupleCollage, delay);
+        timers[key] = setTimeout(() => revealPhotoCollage(key), delay);
       }
     };
     step();
   }
 
-  function buildCoupleBoard() {
-    if (coupleBoardBuilt) return;
-    coupleBoardBuilt = true;
-    coupleBoard.innerHTML = '';
+  function buildPhotoBoard(key) {
+    if (built[key]) return;
+    built[key] = true;
+    const list = data[key];
+    const { board } = getShutterEls(key);
+    board.innerHTML = '';
 
-    const tilts = [-3.2, 2.1, -1.7, 2.9, -2.5, 1.5, -2.8, 2.5, -1.4, 1.9];
-    const dxs = [-4, 5, -2, 6, -5, 3, -3, 4, -5, 2];
-    const dys = [2, -5, 7, -3, 5, -4, 4, -6, 3, -2];
+    const tilts = [-2.8, 2.0, -1.6, 2.5, -2.2, 1.5, -2.4, 2.1];
+    const dxs = [-3, 4, -2, 5, -4, 3, -3, 3];
+    const dys = [2, -4, 6, -3, 4, -4, 3, -5];
 
-    couplePhotos.forEach((p, idx) => {
+    list.forEach((p, idx) => {
       const card = document.createElement('article');
       card.className = 'polaroid';
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `Open memory ${idx + 1} from ${p.date}`);
-      card.dataset.key = `couple:${idx}`;
+      card.setAttribute('aria-label', `Open photo ${idx + 1} from ${p.date}`);
+      card.dataset.key = `${key}:${idx}`;
       card.style.setProperty('--tilt', `${tilts[idx % tilts.length]}deg`);
       card.style.setProperty('--dx', `${dxs[idx % dxs.length]}px`);
       card.style.setProperty('--dy', `${dys[idx % dys.length]}px`);
-      card.style.setProperty('--tape-rot', `${((idx % 5) - 2) * 2.2}deg`);
+      card.style.setProperty('--tape-rot', `${((idx % 5) - 2) * 2}deg`);
 
       card.innerHTML = `
         <div class="polaroid-img-wrap">
@@ -286,125 +319,82 @@
         </span>
       `;
 
-      wireCardInteractions(card, 'couple', couplePhotos, idx);
-      coupleBoard.appendChild(card);
+      wireCardInteractions(card, key, list, idx);
+      board.appendChild(card);
     });
   }
 
-  function revealCoupleCollage() {
-    clearTimeout(coupleShutterTimer);
-    coupleShutterSection.classList.add('is-leaving');
-    buildCoupleBoard();
+  function revealPhotoCollage(key) {
+    clearTimeout(timers[key]);
+    const el = getShutterEls(key);
+    el.shutterSection.classList.add('is-leaving');
+    buildPhotoBoard(key);
 
     setTimeout(() => {
-      coupleShutterSection.classList.add('is-hidden');
-      coupleCollageSection.classList.remove('is-hidden');
-      const cards = coupleBoard.querySelectorAll('.polaroid');
+      el.shutterSection.classList.add('is-hidden');
+      el.collageSection.classList.remove('is-hidden');
+      const cards = el.board.querySelectorAll('.polaroid');
       cards.forEach((c) => c.classList.remove('is-visible'));
-      cards.forEach((c, idx) => {
-        setTimeout(() => c.classList.add('is-visible'), idx * 55);
-      });
+      cards.forEach((c, idx) => setTimeout(() => c.classList.add('is-visible'), idx * 50));
     }, 340);
   }
 
-  skipCoupleShutterBtn.addEventListener('click', revealCoupleCollage);
-  replayCoupleBtn.addEventListener('click', runCoupleShutter);
+  document.getElementById('skipLdrShutterBtn').addEventListener('click', () => revealPhotoCollage('ldr'));
+  document.getElementById('replayLdrBtn').addEventListener('click', () => runPhotoShutter('ldr'));
+  document.getElementById('skipCoupleShutterBtn').addEventListener('click', () => revealPhotoCollage('couple'));
+  document.getElementById('replayCoupleBtn').addEventListener('click', () => runPhotoShutter('couple'));
 
-  modeScatterBtn.addEventListener('click', () => {
-    coupleBoard.classList.remove('mode-grid');
-    coupleBoard.classList.add('mode-scatter');
-    modeScatterBtn.classList.add('is-active');
-    modeScatterBtn.setAttribute('aria-pressed', 'true');
-    modeGridBtn.classList.remove('is-active');
-    modeGridBtn.setAttribute('aria-pressed', 'false');
-  });
-
-  modeGridBtn.addEventListener('click', () => {
-    coupleBoard.classList.remove('mode-scatter');
-    coupleBoard.classList.add('mode-grid');
-    modeGridBtn.classList.add('is-active');
-    modeGridBtn.setAttribute('aria-pressed', 'true');
-    modeScatterBtn.classList.remove('is-active');
-    modeScatterBtn.setAttribute('aria-pressed', 'false');
-  });
-
-  // ==================== SECTION 3: PHOTOBOOTH VIDEO REEL & STRIPS ====================
-  function playPbClip(idx) {
-    clearTimeout(pbClipTimer);
-    if (!pbClips.length) {
-      revealPbStrips();
-      return;
-    }
-    pbClipIndex = idx;
-    const clip = pbClips[idx];
-
-    pbVideo.classList.remove('is-settled');
-    pbReelFlash.classList.add('is-flashing');
-
-    pbVideo.src = clip.src;
-    pbVideo.loop = clip.duration < 3.4; // gently loop very short clips so you can savor them
-    pbVideo.currentTime = 0;
-    pbReelCounter.textContent = `${pad2(idx + 1)} / ${pad2(pbClips.length)}`;
-    pbReelLabel.textContent = clip.label;
-    pbProgressBar.style.width = `${((idx + 1) / pbClips.length) * 100}%`;
-
-    const playPromise = pbVideo.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
-    }
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        pbReelFlash.classList.remove('is-flashing');
-        pbVideo.classList.add('is-settled');
+  document.querySelectorAll('[data-board][data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const boardKey = btn.dataset.board;
+      const mode = btn.dataset.mode;
+      const { board } = getShutterEls(boardKey);
+      board.classList.toggle('mode-scatter', mode === 'scatter');
+      board.classList.toggle('mode-grid', mode === 'grid');
+      document.querySelectorAll(`[data-board="${boardKey}"]`).forEach((b) => {
+        const active = b.dataset.mode === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
     });
+  });
 
-    // Relaxed pacing: let each clip breathe (between 3.8s and 5.5s, or natural duration)
-    const holdMs = Math.round(Math.min(Math.max(clip.duration * 1000, 3800), 5600));
-    pbClipTimer = setTimeout(() => {
-      if (activeSection !== 'photobooth') return;
-      if (pbClipIndex + 1 < pbClips.length) {
-        playPbClip(pbClipIndex + 1);
-      } else {
-        revealPbStrips();
-      }
-    }, holdMs);
-  }
-
-  function runPbReel(startIdx = 0) {
-    clearTimeout(pbClipTimer);
+  // ==================== SECTION 3: SEAMLESS PHOTOBOOTH VIDEO & EVEN 3x2 STRIPS ====================
+  function runPbVideo() {
     pbStripsSection.classList.add('is-hidden');
     pbReelSection.classList.remove('is-hidden', 'is-leaving');
-    playPbClip(startIdx);
+    pbProgressBar.style.width = '0%';
+    pbVideo.currentTime = 0;
+    const p = pbVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
   }
 
+  pbVideo.addEventListener('timeupdate', () => {
+    if (pbVideo.duration > 0) {
+      pbProgressBar.style.width = `${(pbVideo.currentTime / pbVideo.duration) * 100}%`;
+    }
+  });
+
+  pbVideo.addEventListener('ended', () => {
+    if (activeSection === 'photobooth') revealPbStrips();
+  });
+
   function buildPbStripsBoard() {
-    if (pbStripsBuilt) return;
-    pbStripsBuilt = true;
+    if (built.pb) return;
+    built.pb = true;
     pbStripsBoard.innerHTML = '';
 
-    const tilts = [-2.8, 1.9, -1.2, 2.4, -2.0];
-    const dys = [4, -6, 8, -4, 5];
-
-    pbStrips.forEach((p, idx) => {
+    data.pb.forEach((p, idx) => {
       const card = document.createElement('article');
       card.className = 'strip-card';
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `Open photobooth strip ${idx + 1}`);
+      card.setAttribute('aria-label', `Open photobooth print ${idx + 1}`);
       card.dataset.key = `pb:${idx}`;
-      card.style.setProperty('--tilt', `${tilts[idx % tilts.length]}deg`);
-      card.style.setProperty('--dy', `${dys[idx % dys.length]}px`);
-      card.style.setProperty('--tape-rot', `${((idx % 5) - 2) * 2}deg`);
 
       card.innerHTML = `
         <div class="strip-img-wrap">
-          <img src="${p.thumb}" alt="Photobooth strip ${pad2(idx + 1)}" width="${p.w}" height="${p.h}" loading="lazy">
-        </div>
-        <div class="polaroid-foot">
-          <span class="polaroid-date">${p.date}</span>
-          <span class="polaroid-num">${pad2(idx + 1)}</span>
+          <img src="${p.thumb}" alt="Photobooth print ${pad2(idx + 1)}" width="${p.w}" height="${p.h}" loading="lazy">
         </div>
         <span class="heart-stamp" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="16" height="16">
@@ -413,13 +403,12 @@
         </span>
       `;
 
-      wireCardInteractions(card, 'pb', pbStrips, idx);
+      wireCardInteractions(card, 'pb', data.pb, idx);
       pbStripsBoard.appendChild(card);
     });
   }
 
   function revealPbStrips() {
-    clearTimeout(pbClipTimer);
     pbVideo.pause();
     pbReelSection.classList.add('is-leaving');
     buildPbStripsBoard();
@@ -429,21 +418,12 @@
       pbStripsSection.classList.remove('is-hidden');
       const cards = pbStripsBoard.querySelectorAll('.strip-card');
       cards.forEach((c) => c.classList.remove('is-visible'));
-      cards.forEach((c, idx) => {
-        setTimeout(() => c.classList.add('is-visible'), idx * 80);
-      });
+      cards.forEach((c, idx) => setTimeout(() => c.classList.add('is-visible'), idx * 75));
     }, 340);
   }
 
-  prevClipBtn.addEventListener('click', () => {
-    playPbClip((pbClipIndex - 1 + pbClips.length) % pbClips.length);
-  });
-  nextClipBtn.addEventListener('click', () => {
-    if (pbClipIndex + 1 < pbClips.length) playPbClip(pbClipIndex + 1);
-    else revealPbStrips();
-  });
   skipPbReelBtn.addEventListener('click', revealPbStrips);
-  replayPbReelBtn.addEventListener('click', () => runPbReel(0));
+  replayPbReelBtn.addEventListener('click', runPbVideo);
 
   // ==================== SHARED INTERACTIONS & DIALOG ====================
   function wireCardInteractions(card, prefix, list, idx) {
@@ -480,9 +460,8 @@
   }
 
   function toggleHeart(key, cardEl, x, y) {
-    if (heartedKeys.has(key)) {
-      heartedKeys.delete(key);
-    } else {
+    if (heartedKeys.has(key)) heartedKeys.delete(key);
+    else {
       heartedKeys.add(key);
       if (typeof x === 'number' && typeof y === 'number') spawnHeartBurst(x, y);
     }
@@ -497,14 +476,10 @@
     dialogIndex = (idx + dialogList.length) % dialogList.length;
     const p = dialogList[dialogIndex];
     const key = `${dialogPrefix}:${dialogIndex}`;
-    flipCard.classList.remove('is-flipped');
     dialogFrameTitle.textContent = `${pad2(dialogIndex + 1)} / ${pad2(dialogList.length)}`;
     dialogImg.src = p.src;
-    dialogImg.alt = p.caption;
-    dialogCaption.textContent = p.caption;
+    dialogImg.alt = `Memory ${pad2(dialogIndex + 1)}`;
     dialogDate.textContent = p.date;
-    dialogBackDate.textContent = p.date;
-    dialogBackNote.textContent = p.note;
     dialogHeartBtn.classList.toggle('is-hearted', heartedKeys.has(key));
   }
 
@@ -529,7 +504,6 @@
   }
 
   dialogCloseBtn.addEventListener('click', () => dialog.close());
-  dialogFlipBtn.addEventListener('click', () => flipCard.classList.toggle('is-flipped'));
   dialogHeartBtn.addEventListener('click', (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     toggleHeart(`${dialogPrefix}:${dialogIndex}`, null, r.left + r.width / 2, r.top);
@@ -540,32 +514,27 @@
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') renderDialog(dialogIndex - 1);
     if (e.key === 'ArrowRight') renderDialog(dialogIndex + 1);
-    if (e.key === 'f' || e.key === 'F') flipCard.classList.toggle('is-flipped');
   });
 
   // ==================== INIT ====================
   async function init() {
     loadYouTubeAPI();
     try {
-      const [cRes, pRes, vRes] = await Promise.all([
+      const [ldrRes, coupleRes, pbRes] = await Promise.all([
+        fetch('photos/ldr_manifest.json'),
         fetch('photos/couple_manifest.json'),
-        fetch('photos/photobooth_manifest.json'),
-        fetch('media/photobooth_video_manifest.json')
+        fetch('photos/photobooth_manifest.json')
       ]);
-      couplePhotos = await cRes.json();
-      pbStrips = await pRes.json();
-      pbClips = await vRes.json();
+      data.ldr = await ldrRes.json();
+      data.couple = await coupleRes.json();
+      data.pb = await pbRes.json();
 
-      coupleMeta.textContent = `${couplePhotos.length} moments, past to present`;
-      pbMeta.textContent = `${pbClips.length} clips, ${pbStrips.length} prints`;
-
-      // Preload couple thumbs immediately
-      couplePhotos.forEach((p) => {
+      // Preload Section 1 thumbs while she enters the passcode
+      data.ldr.forEach((p) => {
         const img = new Image();
         img.src = p.thumb;
       });
     } catch (err) {
-      coupleMeta.textContent = 'Could not load memories.';
       console.error(err);
     }
   }

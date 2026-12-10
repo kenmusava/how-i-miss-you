@@ -5,9 +5,7 @@
     "thumb": "photos/couple/couple_01_thumb.webp",
     "w": 1280,
     "h": 960,
-    "date": "Jun 20, 2026",
-    "caption": "Frame 01",
-    "note": "Your note for Jun 20, 2026 goes here."
+    "date": "Jun 20, 2026"
   },
   {
     "id": 2,
@@ -15,9 +13,7 @@
     "thumb": "photos/couple/couple_02_thumb.webp",
     "w": 720,
     "h": 1280,
-    "date": "Aug 03, 2026",
-    "caption": "Frame 02",
-    "note": "Your note for Aug 03, 2026 goes here."
+    "date": "Aug 03, 2026"
   },
   {
     "id": 3,
@@ -25,19 +21,15 @@
     "thumb": "photos/couple/couple_03_thumb.webp",
     "w": 1280,
     "h": 960,
-    "date": "Aug 08, 2026",
-    "caption": "Frame 03",
-    "note": "Your note for Aug 08, 2026 goes here."
+    "date": "Aug 08, 2026"
   },
   {
     "id": 4,
     "src": "photos/couple/couple_04.webp",
     "thumb": "photos/couple/couple_04_thumb.webp",
-    "w": 1280,
-    "h": 720,
-    "date": "Aug 10, 2026",
-    "caption": "Frame 04",
-    "note": "Your note for Aug 10, 2026 goes here."
+    "w": 720,
+    "h": 1280,
+    "date": "Aug 10, 2026"
   },
   {
     "id": 5,
@@ -45,19 +37,15 @@
     "thumb": "photos/couple/couple_05_thumb.webp",
     "w": 1280,
     "h": 720,
-    "date": "Aug 25, 2026",
-    "caption": "Frame 05",
-    "note": "Your note for Aug 25, 2026 goes here."
+    "date": "Aug 10, 2026"
   },
   {
     "id": 6,
     "src": "photos/couple/couple_06.webp",
     "thumb": "photos/couple/couple_06_thumb.webp",
-    "w": 720,
-    "h": 1280,
-    "date": "Nov 29, 2026",
-    "caption": "Frame 06",
-    "note": "Your note for Nov 29, 2026 goes here."
+    "w": 1280,
+    "h": 720,
+    "date": "Aug 25, 2026"
   },
   {
     "id": 7,
@@ -65,9 +53,7 @@
     "thumb": "photos/couple/couple_07_thumb.webp",
     "w": 720,
     "h": 1280,
-    "date": "Nov 29, 2026",
-    "caption": "Frame 07",
-    "note": "Your note for Nov 29, 2026 goes here."
+    "date": "Nov 29, 2026"
   },
   {
     "id": 8,
@@ -75,9 +61,7 @@
     "thumb": "photos/couple/couple_08_thumb.webp",
     "w": 720,
     "h": 1280,
-    "date": "Nov 30, 2026",
-    "caption": "Frame 08",
-    "note": "Your note for Nov 30, 2026 goes here."
+    "date": "Nov 29, 2026"
   },
   {
     "id": 9,
@@ -85,19 +69,15 @@
     "thumb": "photos/couple/couple_09_thumb.webp",
     "w": 720,
     "h": 1280,
-    "date": "Nov 30, 2026",
-    "caption": "Frame 09",
-    "note": "Your note for Nov 30, 2026 goes here."
+    "date": "Nov 30, 2026"
   },
   {
     "id": 10,
     "src": "photos/couple/couple_10.webp",
     "thumb": "photos/couple/couple_10_thumb.webp",
-    "w": 1280,
-    "h": 720,
-    "date": "Nov 30, 2026",
-    "caption": "Frame 10",
-    "note": "Your note for Nov 30, 2026 goes here."
+    "w": 720,
+    "h": 1280,
+    "date": "Nov 30, 2026"
   },
   {
     "id": 11,
@@ -105,38 +85,46 @@
     "thumb": "photos/couple/couple_11_thumb.webp",
     "w": 1280,
     "h": 720,
-    "date": "Nov 30, 2026",
-    "caption": "Frame 11",
-    "note": "Your note for Nov 30, 2026 goes here."
+    "date": "Nov 30, 2026"
   },
   {
     "id": 12,
     "src": "photos/couple/couple_12.webp",
     "thumb": "photos/couple/couple_12_thumb.webp",
-    "w": 720,
-    "h": 1280,
-    "date": "Nov 30, 2026",
-    "caption": "Frame 12",
-    "note": "Your note for Nov 30, 2026 goes here."
+    "w": 1280,
+    "h": 720,
+    "date": "Nov 30, 2026"
   },
   {
     "id": 13,
     "src": "photos/couple/couple_13.webp",
     "thumb": "photos/couple/couple_13_thumb.webp",
-    "w": 1280,
-    "h": 960,
-    "date": "Nov 30, 2026",
-    "caption": "Frame 13",
-    "note": "Your note for Nov 30, 2026 goes here."
+    "w": 720,
+    "h": 1280,
+    "date": "Nov 30, 2026"
   },
   {
     "id": 14,
     "src": "photos/couple/couple_14.webp",
     "thumb": "photos/couple/couple_14_thumb.webp",
+    "w": 720,
+    "h": 1280,
+    "date": "Nov 30, 2026"
+  },
+  {
+    "id": 15,
+    "src": "photos/couple/couple_15.webp",
+    "thumb": "photos/couple/couple_15_thumb.webp",
     "w": 1280,
     "h": 960,
-    "date": "Dec 04, 2026",
-    "caption": "Frame 14",
-    "note": "Your note for Dec 04, 2026 goes here."
+    "date": "Nov 30, 2026"
+  },
+  {
+    "id": 16,
+    "src": "photos/couple/couple_16.webp",
+    "thumb": "photos/couple/couple_16_thumb.webp",
+    "w": 1280,
+    "h": 960,
+    "date": "Dec 04, 2026"
   }
 ]
