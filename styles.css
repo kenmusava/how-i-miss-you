@@ -343,6 +343,13 @@ body::before {
   color: var(--accent);
 }
 
+.inline-heart {
+  display: inline-block;
+  vertical-align: -0.14em;
+  margin-left: 4px;
+  color: var(--accent);
+}
+
 .botanical-divider {
   display: block;
   margin: 16px auto 0;
@@ -782,15 +789,32 @@ body::before {
 }
 
 .closing-top {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.32rem, 3vw, 1.95rem);
-  line-height: 1.48;
-  color: var(--ink);
-  text-wrap: balance;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
-.closing-top em {
+.closing-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.closing-prayer {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.6vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 44ch;
+}
+
+.closing-prayer em {
   font-style: italic;
   color: var(--accent);
 }
